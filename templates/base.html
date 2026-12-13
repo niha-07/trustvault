@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1c">
+  <meta name="description" content="TrustVault — a private, secure document workspace.">
+  <title>{% block title %}TrustVault{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}">
+    <span class="brand-icon"><span>◆</span></span>
+    <span>Trust<span class="brand-light">Vault</span><small>SECURE WORKSPACE</small></span>
+  </a>
+  {% if current_user.is_authenticated %}
+  <nav class="main-nav">
+    <a class="nav-link" href="{{ url_for('dashboard') }}"><span>▦</span> Documents</a>
+    <a class="nav-link" href="{{ url_for('upload') }}"><span>＋</span> Upload</a>
+    <a class="nav-link" href="{{ url_for('audit_log') }}"><span>◷</span> Audit trail</a>
+    {% if current_user.role == 'admin' %}<a class="nav-link" href="{{ url_for('admin') }}"><span>⌘</span> Admin</a>{% endif %}
+    <form class="inline logout-form" method="post" action="{{ url_for('logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="nav-logout" type="submit"><span>↗</span> Log out</button>
+    </form>
+  </nav>
+  {% else %}
+  <div class="topbar-note"><span class="online-dot"></span> PRIVATE BY DESIGN</div>
+  {% endif %}
+</header>
+<main class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}<section class="flashes">{% for category, message in messages %}<div class="flash {{ category }}"><span class="flash-mark">{% if category == 'success' %}✓{% else %}!{% endif %}</span>{{ message }}</div>{% endfor %}</section>{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer><span class="footer-mark">◆</span> TRUSTVAULT <span class="footer-sep">·</span> Private by default <span class="footer-sep">·</span> Server-side access checks</footer>
+</body>
+</html>

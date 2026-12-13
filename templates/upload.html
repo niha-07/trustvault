@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Upload · TrustVault{% endblock %}
+{% block content %}
+<div class="narrow"><a class="back" href="{{ url_for('dashboard') }}">← Back to documents</a><div class="eyebrow">ADD A FILE</div><h1>Upload document</h1><p class="muted">Files are private by default. You decide who gets access.</p>
+<section class="panel upload-panel"><div class="upload-symbol">↑</div><h2>Choose a document</h2><p class="muted small">Maximum file size: 25 MB</p>
+<form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input class="field file-field" type="file" name="file" required><button class="button full" type="submit">Upload securely</button></form>
+<div class="privacy-note"><span>◆</span><div><strong>Private until shared</strong><p>Your file is stored using a random server-side name. It is not exposed as a public URL.</p></div></div></section></div>{% endblock %}

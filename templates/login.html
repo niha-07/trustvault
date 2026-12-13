@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Log in · TrustVault{% endblock %}
+{% block content %}
+<div class="auth-wrap"><section class="auth-card">
+  <div class="eyebrow">SECURE DOCUMENT WORKSPACE</div><h1>Welcome back</h1><p class="muted">Log in to access your secure files.</p>
+  <form method="post">{{ form.hidden_tag() }}
+    <label>{{ form.email.label }}{{ form.email(class="field", placeholder="you@company.com") }}</label>
+    <label>{{ form.password.label }}{{ form.password(class="field", placeholder="Your password") }}</label>
+    {{ form.submit(class="button full") }}
+  </form>
+  <p class="auth-foot">New to TrustVault? <a href="{{ url_for('register') }}">Create an account</a></p>
+</section></div>{% endblock %}

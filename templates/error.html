@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}{{ code }} · TrustVault{% endblock %}
+{% block content %}<div class="error-card"><div class="error-code">{{ code }}</div><h1>Access unavailable</h1><p class="muted">{{ message }}</p><a class="button" href="{{ url_for('dashboard') if current_user.is_authenticated else url_for('login') }}">Return</a></div>{% endblock %}

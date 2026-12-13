@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Audit trail · TrustVault{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">SECURITY RECORDS</div><h1>Audit trail</h1><p class="muted">Append-only event history for your documents.</p></div><span class="status active">Hash chained</span></div>
+<section class="panel"><div class="section-title"><div><h2>Recent events</h2><p class="muted small">Showing up to 500 entries, newest first.</p></div><span class="count">{{ entries|length }}</span></div>
+{% if entries %}<div class="table-wrap"><table><thead><tr><th>Action</th><th>Actor</th><th>Document</th><th>Details</th><th>Timestamp (UTC)</th><th>Entry hash</th></tr></thead><tbody>{% for e in entries %}<tr><td><span class="event">{{ e.action }}</span></td><td>{{ e.actor.email }}</td><td>{{ e.document_id or '—' }}</td><td>{{ e.detail or '—' }}</td><td class="nowrap">{{ e.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td><td><code title="{{ e.entry_hash }}">{{ e.entry_hash[:12] }}…</code></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty compact"><p>No audit events yet.</p></div>{% endif %}
+</section><p class="hint">For an independent integrity check, run <code>flask --app app verify-audit</code> in your terminal.</p>{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Create account · TrustVault{% endblock %}
+{% block content %}
+<div class="auth-wrap"><section class="auth-card">
+  <div class="eyebrow">GET STARTED</div><h1>Create your account</h1><p class="muted">Your documents stay private until you share them.</p>
+  <form method="post">{{ form.hidden_tag() }}
+    <label>{{ form.email.label }}{{ form.email(class="field", placeholder="you@company.com") }}</label>
+    <label>{{ form.password.label }}{{ form.password(class="field", placeholder="Use 12 or more characters") }}</label>
+    <label>{{ form.confirm.label }}{{ form.confirm(class="field", placeholder="Enter password again") }}</label>
+    {{ form.submit(class="button full") }}
+  </form>
+  <p class="auth-foot">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+</section></div>{% endblock %}
